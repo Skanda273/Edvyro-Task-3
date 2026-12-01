@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InternBoard Capstone — Full-stack accessible internship portal with REST API, SQLite persistence, health monitoring, and validated applications.">
+  <title>InternBoard — Production Internship Portal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to internship portal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <path d="M2 13h20"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="site-title">InternBoard</h1>
+            <span id="health-pill" class="health-pill" aria-live="polite">API: Checking&hellip;</span>
+          </div>
+          <p class="site-subtitle">Discover roles, bookmark favorites, and submit validated applications.</p>
+        </div>
+      </div>
+
+      <dl class="header-metrics" aria-label="Portal summary">
+        <div class="metric-pill">
+          <dt>Total Roles</dt>
+          <dd id="total-roles-count">0</dd>
+        </div>
+        <div class="metric-pill">
+          <dt>Saved</dt>
+          <dd id="saved-count">0</dd>
+        </div>
+        <div class="metric-pill">
+          <dt>Applied</dt>
+          <dd id="applied-count">0</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Portal View Switcher -->
+    <nav class="view-tabs" aria-label="Portal views">
+      <button type="button" class="tab-btn is-active" data-view="browse" aria-pressed="true">
+        Browse Roles
+      </button>
+      <button type="button" class="tab-btn" data-view="saved" aria-pressed="false">
+        Saved (<span id="tab-saved-count">0</span>)
+      </button>
+      <button type="button" class="tab-btn" data-view="applications" aria-pressed="false">
+        My Applications (<span id="tab-applied-count">0</span>)
+      </button>
+    </nav>
+
+    <!-- Browse & Saved View -->
+    <section id="listings-view" aria-labelledby="listings-heading">
+      <section class="controls-panel" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="sr-only">Search and filter internships</h2>
+
+        <form class="filters-form" id="filters-form">
+          <div class="search-field">
+            <label for="search-input" class="field-label">Search internships</label>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="search-input"
+                name="search"
+                class="text-input"
+                placeholder="Search title, company, location, or skills..."
+                maxlength="80"
+                autocomplete="off"
+                aria-describedby="search-hint"
+              >
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="Clear search query"
+                hidden
+              >
+                &times;
+              </button>
+            </div>
+            <p id="search-hint" class="field-hint">
+              Shortcut: press <kbd>/</kbd> to focus search.
+            </p>
+          </div>
+
+          <div class="select-grid">
+            <div class="select-field">
+              <label for="domain-filter" class="field-label">Domain</label>
+              <select id="domain-filter" name="domain" class="select-input">
+                <option value="">All domains</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Data & AI">Data &amp; AI</option>
+                <option value="Product">Product</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="mode-filter" class="field-label">Work Mode</label>
+              <select id="mode-filter" name="workMode" class="select-input">
+                <option value="">All modes</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+
+            <div class="select-field">
+              <label for="sort-select" class="field-label">Sort by</label>
+              <select id="sort-select" name="sort" class="select-input">
+                <option value="featured">Featured first</option>
+                <option value="stipend_desc">Highest stipend</option>
+                <option value="deadline_asc">Deadline soonest</option>
+                <option value="newest">Newest first</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="reset-filters-btn" class="btn btn-ghost">
+                Reset
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="domain-chips" role="group" aria-label="Quick domain filters" id="domain-chips">
+          <button type="button" class="chip-btn is-active" data-domain="" aria-pressed="true">All</button>
+          <button type="button" class="chip-btn" data-domain="Engineering" aria-pressed="false">Engineering</button>
+          <button type="button" class="chip-btn" data-domain="Design" aria-pressed="false">Design</button>
+          <button type="button" class="chip-btn" data-domain="Data & AI" aria-pressed="false">Data &amp; AI</button>
+          <button type="button" class="chip-btn" data-domain="Product" aria-pressed="false">Product</button>
+          <button type="button" class="chip-btn" data-domain="Marketing" aria-pressed="false">Marketing</button>
+          <button type="button" class="chip-btn" data-domain="Cybersecurity" aria-pressed="false">Cybersecurity</button>
+        </div>
+      </section>
+
+      <div class="board-header">
+        <h2 id="listings-heading" class="section-heading">Available Internships</h2>
+        <p id="results-status" class="results-status" role="status" aria-live="polite">
+          Loading internships&hellip;
+        </p>
+      </div>
+
+      <!-- Skeleton Loading Grid -->
+      <div id="loading-state" class="internship-grid" aria-busy="true" aria-label="Loading internships">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+
+      <!-- Failure / Retry State -->
+      <div id="error-state" class="state-card state-card--error" role="alert" hidden>
+        <div class="state-icon state-icon--error" aria-hidden="true">!</div>
+        <h3 class="state-title">Unable to load internships</h3>
+        <p id="error-message" class="state-message">
+          Could not connect to the API server. Please retry.
+        </p>
+        <button type="button" id="retry-load-btn" class="btn btn-primary">
+          Retry loading
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="state-card" hidden>
+        <h3 class="state-title" id="empty-title">No matching internships found</h3>
+        <p class="state-message" id="empty-message">
+          Try clearing filters or browsing all domains.
+        </p>
+        <button type="button" id="empty-reset-btn" class="btn btn-primary">
+          Show all internships
+        </button>
+      </div>
+
+      <!-- Internship Cards -->
+      <div id="internship-grid" class="internship-grid" aria-label="Internship listings"></div>
+
+      <!-- Pagination -->
+      <nav id="pagination-nav" class="pagination-nav" aria-label="Internship pages" hidden>
+        <button type="button" id="prev-page-btn" class="btn btn-ghost">Previous</button>
+        <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
+        <button type="button" id="next-page-btn" class="btn btn-ghost">Next</button>
+      </nav>
+    </section>
+
+    <!-- My Applications View -->
+    <section id="applications-view" class="applications-section" aria-labelledby="applications-heading" hidden>
+      <div class="board-header">
+        <h2 id="applications-heading" class="section-heading">Submitted Applications</h2>
+        <p class="results-status">Receipts from your submitted applications in this browser.</p>
+      </div>
+
+      <div id="applications-empty" class="state-card" hidden>
+        <h3 class="state-title">No applications submitted yet</h3>
+        <p class="state-message">Browse open internships and submit an application to track your receipts here.</p>
+        <button type="button" id="go-browse-btn" class="btn btn-primary">Browse internships</button>
+      </div>
+
+      <div id="applications-list" class="applications-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        InternBoard Capstone &mdash; Accessible UI, REST API, SQLite persistence, structured logging &amp; security hardening.
+      </p>
+      <div class="footer-actions">
+        <a href="/health" class="link-btn" target="_blank" rel="noopener noreferrer">Health JSON</a>
+        <button type="button" id="simulate-error-btn" class="link-btn">Test error state</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Role Details + Application Dialog -->
+  <dialog id="role-modal" class="role-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <span id="modal-badge" class="badge"></span>
+          <h2 id="modal-title" class="modal-title">Role Details</h2>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="modal-close-btn"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <!-- Overview Panel -->
+        <div id="modal-overview-panel">
+          <dl id="modal-meta" class="modal-meta"></dl>
+          <p id="modal-summary" class="modal-summary"></p>
+
+          <section class="modal-section" aria-labelledby="modal-resp-heading">
+            <h3 id="modal-resp-heading" class="modal-subheading">What you will do</h3>
+            <ul id="modal-responsibilities" class="modal-list"></ul>
+          </section>
+
+          <section class="modal-section" aria-labelledby="modal-req-heading">
+            <h3 id="modal-req-heading" class="modal-subheading">What we look for</h3>
+            <ul id="modal-requirements" class="modal-list"></ul>
+          </section>
+
+          <section class="modal-section" aria-labelledby="modal-skills-heading">
+            <h3 id="modal-skills-heading" class="modal-subheading">Skills</h3>
+            <ul id="modal-skills" class="skills-list"></ul>
+          </section>
+
+          <div class="modal-footer">
+            <button type="button" id="modal-save-btn" class="btn btn-toggle" aria-pressed="false">
+              Save role
+            </button>
+            <button type="button" id="modal-start-apply-btn" class="btn btn-primary">
+              Apply for this role
+            </button>
+          </div>
+        </div>
+
+        <!-- Application Form Panel -->
+        <div id="modal-apply-panel" hidden>
+          <div id="form-alert" class="form-alert" role="alert" hidden></div>
+
+          <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+            <h3 class="success-title">Application submitted</h3>
+            <p id="success-message" class="success-message"></p>
+          </div>
+
+          <form id="application-form" class="application-form" novalidate>
+            <input type="hidden" id="internship-id-input" name="internshipId">
+
+            <div class="form-field">
+              <label for="applicant-name" class="field-label">
+                Full Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="applicant-name"
+                name="applicantName"
+                class="text-input text-input--plain"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                aria-describedby="error-applicantName"
+              >
+              <p id="error-applicantName" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="applicant-email" class="field-label">
+                  Email Address <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="applicant-email"
+                  name="applicantEmail"
+                  class="text-input text-input--plain"
+                  required
+                  maxlength="120"
+                  autocomplete="email"
+                  aria-describedby="error-applicantEmail"
+                >
+                <p id="error-applicantEmail" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="applicant-phone" class="field-label">
+                  Phone Number <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="applicant-phone"
+                  name="phone"
+                  class="text-input text-input--plain"
+                  placeholder="+91 98765 43210"
+                  required
+                  maxlength="20"
+                  autocomplete="tel"
+                  aria-describedby="error-phone"
+                >
+                <p id="error-phone" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="portfolio-url" class="field-label">
+                Portfolio or GitHub URL <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="url"
+                id="portfolio-url"
+                name="portfolioUrl"
+                class="text-input text-input--plain"
+                placeholder="https://github.com/your-username"
+                required
+                maxlength="300"
+                aria-describedby="error-portfolioUrl"
+              >
+              <p id="error-portfolioUrl" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <div class="label-row">
+                <label for="cover-note" class="field-label">
+                  Why are you a strong fit? <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="cover-note-counter" class="char-counter">0 / 1000</span>
+              </div>
+              <textarea
+                id="cover-note"
+                name="coverNote"
+                class="textarea-input"
+                rows="4"
+                required
+                minlength="20"
+                maxlength="1000"
+                placeholder="Share relevant projects, technical skills, and why you want to join (min 20 characters)..."
+                aria-describedby="error-coverNote"
+              ></textarea>
+              <p id="error-coverNote" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="checkbox-label" for="consent-checkbox">
+                <input
+                  type="checkbox"
+                  id="consent-checkbox"
+                  name="consentAccepted"
+                  required
+                  aria-describedby="error-consentAccepted"
+                >
+                <span>I confirm that the information provided in this application is accurate.</span>
+              </label>
+              <p id="error-consentAccepted" class="field-error" hidden></p>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" id="back-to-overview-btn" class="btn btn-ghost">
+                Back to role details
+              </button>
+              <button type="submit" id="submit-apply-btn" class="btn btn-primary">
+                Submit Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

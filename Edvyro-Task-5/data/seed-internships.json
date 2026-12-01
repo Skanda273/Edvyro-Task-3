@@ -1,0 +1,286 @@
+[
+  {
+    "title": "Full-Stack Security Engineering Intern",
+    "company": "Aegis Harbor",
+    "domain": "Cybersecurity",
+    "workMode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 30000,
+    "durationMonths": 6,
+    "deadline": "2027-02-15",
+    "status": "open",
+    "featured": true,
+    "skills": ["Node.js", "Express", "CSP", "OWASP"],
+    "summary": "Harden REST APIs, implement strict validation middleware, and write automated security regression tests.",
+    "responsibilities": [
+      "Audit HTTP endpoints for input validation, rate limiting, and header hardening.",
+      "Write automated regression tests covering injection and authorization edge cases.",
+      "Partner with frontend engineers to maintain strict Content Security Policy rules."
+    ],
+    "requirements": [
+      "Solid fundamentals in Node.js, HTTP headers, and OWASP Top 10 concepts.",
+      "Familiarity with parameterized SQL queries and automated testing.",
+      "Clear written communication for documenting security reviews."
+    ]
+  },
+  {
+    "title": "Frontend Engineering Intern",
+    "company": "Veloce Cloud",
+    "domain": "Engineering",
+    "workMode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 25000,
+    "durationMonths": 3,
+    "deadline": "2027-01-25",
+    "status": "open",
+    "featured": true,
+    "skills": ["HTML5", "CSS3", "JavaScript", "Accessibility"],
+    "summary": "Connect accessible frontend views to backend REST endpoints with resilient loading, empty, and retry states.",
+    "responsibilities": [
+      "Build responsive mobile-first layouts using semantic HTML and CSS Grid.",
+      "Ensure keyboard navigation, focus management, and WCAG AA contrast compliance.",
+      "Integrate paginated REST endpoints with debounced search and error recovery."
+    ],
+    "requirements": [
+      "Strong proficiency in semantic HTML5, modern CSS, and ES6+ JavaScript.",
+      "Understanding of ARIA live regions and accessible form validation.",
+      "Portfolio or GitHub project showing responsive web design."
+    ]
+  },
+  {
+    "title": "Backend API Engineering Intern",
+    "company": "PulseGrid Systems",
+    "domain": "Engineering",
+    "workMode": "Hybrid",
+    "location": "Pune, MH",
+    "stipend": 28000,
+    "durationMonths": 6,
+    "deadline": "2027-02-01",
+    "status": "open",
+    "featured": true,
+    "skills": ["Node.js", "SQLite", "REST APIs", "Observability"],
+    "summary": "Design reliable REST endpoints, structured request logging, health probes, and SQLite persistence.",
+    "responsibilities": [
+      "Implement paginated JSON APIs with consistent error envelopes.",
+      "Add structured request IDs, latency metrics, and database readiness checks.",
+      "Maintain comprehensive API test suites and schema migrations."
+    ],
+    "requirements": [
+      "Experience building REST APIs with Node.js and Express.",
+      "Understanding of relational schemas, constraints, and SQL indexing.",
+      "Comfort debugging API contracts and writing integration tests."
+    ]
+  },
+  {
+    "title": "UI/UX Design & Systems Intern",
+    "company": "Kinetix Studio",
+    "domain": "Design",
+    "workMode": "Hybrid",
+    "location": "Bengaluru, KA",
+    "stipend": 22000,
+    "durationMonths": 4,
+    "deadline": "2027-01-18",
+    "status": "open",
+    "featured": true,
+    "skills": ["Figma", "Design Systems", "Forms", "WCAG"],
+    "summary": "Craft intuitive multi-state application flows, accessible inline error patterns, and responsive component tokens.",
+    "responsibilities": [
+      "Design mobile, tablet, and desktop wireframes and interactive prototypes.",
+      "Conduct quick usability checks on form error states and loading skeletons.",
+      "Document accessible spacing, typography, and color tokens."
+    ],
+    "requirements": [
+      "Portfolio featuring 2+ web or mobile UI/UX case studies.",
+      "Strong grasp of visual hierarchy and mobile touch targets.",
+      "Empathy for keyboard and assistive technology users."
+    ]
+  },
+  {
+    "title": "Data & AI Analytics Intern",
+    "company": "Northstar Metrics",
+    "domain": "Data & AI",
+    "workMode": "Remote",
+    "location": "Remote (Global)",
+    "stipend": 32000,
+    "durationMonths": 6,
+    "deadline": "2027-02-10",
+    "status": "open",
+    "featured": false,
+    "skills": ["Python", "SQL", "Pandas", "Dashboards"],
+    "summary": "Analyze applicant conversion funnels, clean product telemetry datasets, and build reproducible SQL reports.",
+    "responsibilities": [
+      "Write SQL and Python queries to track weekly application completion rates.",
+      "Identify drop-off points in multi-step user journeys.",
+      "Summarize analytical insights clearly for engineering and product leads."
+    ],
+    "requirements": [
+      "Hands-on experience with SQL aggregations and Python (Pandas).",
+      "Strong analytical reasoning and clarity in written reporting.",
+      "Basic familiarity with funnel and retention metrics."
+    ]
+  },
+  {
+    "title": "Product Management Intern",
+    "company": "Edvyro Labs",
+    "domain": "Product",
+    "workMode": "Hybrid",
+    "location": "Hyderabad, TS",
+    "stipend": 22000,
+    "durationMonths": 3,
+    "deadline": "2027-01-20",
+    "status": "open",
+    "featured": false,
+    "skills": ["PRDs", "User Flows", "Analytics", "QA"],
+    "summary": "Scope learner onboarding milestones, coordinate QA acceptance checklists, and refine applicant tracking UX.",
+    "responsibilities": [
+      "Translate user feedback into crisp product specs and acceptance criteria.",
+      "Coordinate release readiness checks across engineering and design.",
+      "Track feature adoption and prioritize usability improvements."
+    ],
+    "requirements": [
+      "Structured problem-solving and crisp written communication.",
+      "Familiarity with web product flows and QA verification.",
+      "Passion for developer education and career platforms."
+    ]
+  },
+  {
+    "title": "Growth & Content Marketing Intern",
+    "company": "BrightPath Media",
+    "domain": "Marketing",
+    "workMode": "On-site",
+    "location": "Mumbai, MH",
+    "stipend": 16000,
+    "durationMonths": 3,
+    "deadline": "2027-01-30",
+    "status": "open",
+    "featured": false,
+    "skills": ["SEO", "Copywriting", "Campaigns", "Analytics"],
+    "summary": "Plan developer product launches, technical newsletters, and organic search landing pages.",
+    "responsibilities": [
+      "Write clear product launch posts, customer stories, and newsletters.",
+      "Research high-intent keywords and optimize landing page conversion copy.",
+      "Monitor weekly campaign CTR and engagement trends."
+    ],
+    "requirements": [
+      "Strong English writing samples (articles, newsletters, or docs).",
+      "Foundational knowledge of SEO and audience positioning.",
+      "Consistent deadline ownership."
+    ]
+  },
+  {
+    "title": "Machine Learning Engineering Intern",
+    "company": "SynthWave AI",
+    "domain": "Data & AI",
+    "workMode": "Hybrid",
+    "location": "Bengaluru, KA",
+    "stipend": 35000,
+    "durationMonths": 6,
+    "deadline": "2027-02-20",
+    "status": "open",
+    "featured": false,
+    "skills": ["PyTorch", "NLP", "Evaluation", "FastAPI"],
+    "summary": "Build automated evaluation harnesses and low-latency inference services for document classification.",
+    "responsibilities": [
+      "Curate benchmark test sets and automate precision/recall reporting.",
+      "Profile endpoint latency and optimize request batching.",
+      "Document failure cases across model iterations."
+    ],
+    "requirements": [
+      "Strong Python skills and familiarity with PyTorch or scikit-learn.",
+      "Understanding of validation splits and evaluation metrics.",
+      "Experience working with REST APIs and Git."
+    ]
+  },
+  {
+    "title": "Full-Stack Web Intern",
+    "company": "CivicFlow Tech",
+    "domain": "Engineering",
+    "workMode": "On-site",
+    "location": "Chennai, TN",
+    "stipend": 23000,
+    "durationMonths": 4,
+    "deadline": "2027-02-05",
+    "status": "open",
+    "featured": false,
+    "skills": ["JavaScript", "Express", "SQLite", "HTML/CSS"],
+    "summary": "Develop fast public-interest portals with responsive tables, accessible modals, and clean REST integrations.",
+    "responsibilities": [
+      "Implement full-stack features across Express routes and vanilla JS UI.",
+      "Verify loading, empty, and error states across mobile viewports.",
+      "Write regression tests for core user workflows."
+    ],
+    "requirements": [
+      "Comfort working across frontend DOM scripting and SQLite/Express.",
+      "Good debugging habits with browser DevTools and server logs.",
+      "Clean, modular code style."
+    ]
+  },
+  {
+    "title": "Design Systems & Accessibility Intern",
+    "company": "Clarion Digital",
+    "domain": "Design",
+    "workMode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 26000,
+    "durationMonths": 4,
+    "deadline": "2027-02-12",
+    "status": "open",
+    "featured": false,
+    "skills": ["WCAG", "CSS Variables", "Figma", "ARIA"],
+    "summary": "Audit component contrast, keyboard focus order, and scalable CSS custom properties across web apps.",
+    "responsibilities": [
+      "Perform keyboard-only and screen-reader audits on UI flows.",
+      "Standardize accessible focus rings and semantic markup patterns.",
+      "Collaborate with engineers to ship high-contrast design tokens."
+    ],
+    "requirements": [
+      "Knowledge of WCAG 2.1 AA guidelines and semantic HTML.",
+      "Experience documenting UI components and states.",
+      "Attention to detail across responsive breakpoints."
+    ]
+  },
+  {
+    "title": "Associate Product Intern",
+    "company": "FinLedger",
+    "domain": "Product",
+    "workMode": "Remote",
+    "location": "Remote (India)",
+    "stipend": 27000,
+    "durationMonths": 5,
+    "deadline": "2027-02-18",
+    "status": "open",
+    "featured": false,
+    "skills": ["Product Specs", "SQL", "A/B Testing", "UX Flows"],
+    "summary": "Partner with fintech engineers to streamline dashboard usability and edge-case error messaging.",
+    "responsibilities": [
+      "Map edge cases in multi-step workflow states.",
+      "Analyze funnel drop-offs using SQL and propose UX improvements.",
+      "Validate release checklists prior to production rollout."
+    ],
+    "requirements": [
+      "Strong analytical thinking and user empathy.",
+      "Basic SQL or spreadsheet modeling experience.",
+      "Clear product teardown or case study."
+    ]
+  },
+  {
+    "title": "Legacy Platform Intern (Closed)",
+    "company": "Archive Systems",
+    "domain": "Engineering",
+    "workMode": "On-site",
+    "location": "Gurugram, HR",
+    "stipend": 18000,
+    "durationMonths": 3,
+    "deadline": "2026-11-15",
+    "status": "closed",
+    "featured": false,
+    "skills": ["JavaScript", "SQL"],
+    "summary": "Closed listing included to verify server-side enforcement against applying to closed internships.",
+    "responsibilities": [
+      "Maintain legacy migration scripts."
+    ],
+    "requirements": [
+      "Role closed for the current cycle."
+    ]
+  }
+]
